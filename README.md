@@ -202,3 +202,7 @@ python3 tests/sim_test.py                       # protokol přes ztrátové "rá
 pip install pytest-homeassistant-custom-component
 pytest                                          # integrace proti skutečnému HA core
 ```
+
+## Licence
+
+MIT, viz [LICENSE](LICENSE).
