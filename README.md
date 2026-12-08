@@ -1,5 +1,7 @@
 # meshcore-ha-link
 
+<img src="assets/icon.svg" alt="" width="96" align="right">
+
 Komprimovaný, spolehlivý request/response kanál mezi dvěma (a více) Home Assistanty přes **MeshCore DM**. Funguje i bez internetu. Je to vrstva nad integrací [meshcore-ha](https://github.com/meshcore-dev/meshcore-ha): nevyžaduje žádnou úpravu firmwaru.
 
 ```
