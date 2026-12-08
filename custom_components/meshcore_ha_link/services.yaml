@@ -1,0 +1,63 @@
+request:
+  fields:
+    peer:
+      required: true
+      example: "Chata"
+      selector:
+        text:
+    op:
+      required: true
+      example: "get_state"
+      selector:
+        select:
+          custom_value: true
+          options:
+            - ping
+            - info
+            - get_state
+            - get_states
+            - call_service
+            - render_template
+            - list_services
+            - ops
+    args:
+      required: false
+      example: '{"entity_id": "sensor.teplota"}'
+      selector:
+        object:
+    timeout:
+      required: false
+      default: 300
+      selector:
+        number:
+          min: 10
+          max: 7200
+          unit_of_measurement: s
+send:
+  fields:
+    peer:
+      required: true
+      example: "Chata"
+      selector:
+        text:
+    data:
+      required: true
+      example: '{"event": "power_outage", "battery": 87}'
+      selector:
+        object:
+    timeout:
+      required: false
+      default: 600
+      selector:
+        number:
+          min: 10
+          max: 7200
+          unit_of_measurement: s
+status:
+pair:
+  fields:
+    peer:
+      required: true
+      example: "Chata"
+      selector:
+        text:

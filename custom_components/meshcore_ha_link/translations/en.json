@@ -1,0 +1,245 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MeshCore HA Link",
+        "description": "Compressed, reliable link between Home Assistants over MeshCore DMs.\n\nAfter saving, open the integration and use **Add peer** to pick the remote companion.",
+        "data": {
+          "meshcore_entry": "MeshCore companion"
+        },
+        "data_description": {
+          "meshcore_entry": "Which MeshCore companion of this HA to use."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced (radio)",
+            "data": {
+              "wait_for_ack": "Wait for MeshCore ACK of every DM",
+              "max_chars": "Max DM length",
+              "ack_timeout": "ACK timeout"
+            },
+            "data_description": {
+              "wait_for_ack": "Disable if your MeshCore integration does not fire meshcore_delivery_update (every DM would wait for the timeout).",
+              "max_chars": "Text length of one DM in bytes.",
+              "ack_timeout": "How long to wait for the delivery receipt of one DM."
+            }
+          }
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Already configured. Add peers with 'Add peer'.",
+      "meshcore_missing": "Install and set up the MeshCore integration (meshcore-ha) first."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MeshCore HA Link",
+        "description": "Radio settings. Peers and permissions are edited directly on the integration.",
+        "data": {
+          "meshcore_entry": "MeshCore companion"
+        },
+        "data_description": {
+          "meshcore_entry": "Which MeshCore companion of this HA to use."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced (radio)",
+            "data": {
+              "wait_for_ack": "Wait for MeshCore ACK of every DM",
+              "max_chars": "Max DM length",
+              "ack_timeout": "ACK timeout"
+            },
+            "data_description": {
+              "wait_for_ack": "Disable if your MeshCore integration does not fire meshcore_delivery_update (every DM would wait for the timeout).",
+              "max_chars": "Text length of one DM in bytes.",
+              "ack_timeout": "How long to wait for the delivery receipt of one DM."
+            }
+          }
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "peer": {
+      "entry_type": "Peer",
+      "initiate_flow": {
+        "user": "Add peer",
+        "reconfigure": "Edit permissions"
+      },
+      "step": {
+        "user": {
+          "title": "Add peer",
+          "description": "Pick the remote companion ({count} MeshCore contacts and recent DM senders found). If it is missing, type its public key (at least 12 hex characters).",
+          "data": {
+            "peer_key": "Companion",
+            "preset": "Starting permissions",
+            "pair": "Pair automatically"
+          },
+          "data_description": {
+            "preset": "Only pre-fills the next step, everything can be changed.",
+            "pair": "Generates a shared secret and sends a pairing request to the other HA, where it is approved with one click in Settings → Repairs."
+          }
+        },
+        "permissions": {
+          "title": "Permissions: {name}",
+          "description": "What companion `{key}` may do on this Home Assistant. Without controllable entities or services access is read-only.\n\nPairing: {pairing}",
+          "data": {
+            "name": "Name",
+            "read_all": "Read all entities",
+            "read_entities": "Read only these entities",
+            "control_entities": "Control these entities",
+            "extra_services": "Allowed services",
+            "text_commands": "Text commands (!status, !on …)"
+          },
+          "data_description": {
+            "name": "Can be used as `peer` in actions.",
+            "read_entities": "Used when 'Read all entities' is off. Controlled entities are always readable.",
+            "control_entities": "The peer may turn on/off and call services only on these entities, e.g. the router plug.",
+            "extra_services": "Services allowed on any target, e.g. homeassistant.restart. Patterns like script.* work too.",
+            "text_commands": "Emergency control from the normal MeshCore phone app. Same permissions."
+          },
+          "sections": {
+            "advanced": {
+              "name": "Advanced and security",
+              "data": {
+                "control_all": "Full access to all services",
+                "allow_templates": "Allow template rendering",
+                "shared_secret": "Shared secret"
+              },
+              "data_description": {
+                "control_all": "The peer may call any service on any entity. Only for fully trusted servers.",
+                "allow_templates": "A template can read anything in HA regardless of read permissions.",
+                "shared_secret": "Filled in and exchanged automatically when pairing, do not change it. When set manually it must be the same on both sides."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "invalid_peer": "Invalid public key (expected at least 12 hex characters)"
+      },
+      "abort": {
+        "already_configured": "This companion is already added",
+        "reconfigure_successful": "Permissions saved"
+      }
+    }
+  },
+  "issues": {
+    "pair_request": {
+      "title": "{name} wants to pair MeshCore HA Link",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Pairing request",
+            "description": "Home Assistant **{name}** (companion `{key}`, MeshCore name {node}) wants to set up MeshCore HA Link.\n\nAfter approval both sides share a secret and messages are signed. Reject it if you do not know it.",
+            "menu_options": {
+              "approve": "Approve",
+              "reject": "Reject"
+            }
+          },
+          "approve": {
+            "title": "Approve pairing with {name}",
+            "description": "The node is added as a peer with the selected permissions. You can change them later.",
+            "data": {
+              "name": "Name",
+              "preset": "Permissions for {name}"
+            }
+          }
+        },
+        "abort": {
+          "request_expired": "The request has expired. Ask the other side to pair again."
+        }
+      }
+    },
+    "pair_request_existing": {
+      "title": "{name} requests re-pairing",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Pairing request",
+            "description": "Home Assistant **{name}** (companion `{key}`, MeshCore name {node}) wants to set up MeshCore HA Link.\n\nAfter approval both sides share a secret and messages are signed. Reject it if you do not know it.",
+            "menu_options": {
+              "approve": "Approve",
+              "reject": "Reject"
+            }
+          },
+          "approve_existing": {
+            "title": "Approve pairing with {name}",
+            "description": "Stores the new shared secret. Permissions stay unchanged."
+          }
+        },
+        "abort": {
+          "request_expired": "The request has expired. Ask the other side to pair again."
+        }
+      }
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "read_only": "Read only – sees states, controls nothing",
+        "emergency": "Emergency – read, restart HA, selected entities (e.g. router)",
+        "full": "Full access – trusted server",
+        "custom": "Custom – everything off"
+      }
+    }
+  },
+  "services": {
+    "request": {
+      "name": "Request",
+      "description": "Send a compressed request to the remote HA and return its answer.",
+      "fields": {
+        "peer": {
+          "name": "Peer",
+          "description": "Public key (12 hex chars) or peer name"
+        },
+        "op": {
+          "name": "Operation",
+          "description": "ping, info, get_state, get_states, call_service, render_template, list_services, ops"
+        },
+        "args": {
+          "name": "Arguments",
+          "description": "Operation arguments"
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Overall limit in seconds"
+        }
+      }
+    },
+    "send": {
+      "name": "Send data",
+      "description": "Send any JSON data; the remote side fires a meshcore_ha_link_message event.",
+      "fields": {
+        "peer": {
+          "name": "Peer",
+          "description": "Public key (12 hex chars) or peer name"
+        },
+        "data": {
+          "name": "Data",
+          "description": "Any JSON data"
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Limit in seconds"
+        }
+      }
+    },
+    "status": {
+      "name": "Status",
+      "description": "Link state and statistics"
+    },
+    "pair": {
+      "name": "Pair again",
+      "description": "Generate a new shared secret and send a pairing request to the peer.",
+      "fields": {
+        "peer": {
+          "name": "Peer",
+          "description": "Public key (12 hex chars) or peer name"
+        }
+      }
+    }
+  }
+}

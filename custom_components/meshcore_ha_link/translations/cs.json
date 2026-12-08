@@ -1,0 +1,245 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "MeshCore HA Link",
+        "description": "Komprimovaný a spolehlivý kanál mezi Home Assistanty přes MeshCore DM.\n\nPo uložení otevřete integraci a tlačítkem **Přidat peera** vyberte companion protistrany.",
+        "data": {
+          "meshcore_entry": "MeshCore companion"
+        },
+        "data_description": {
+          "meshcore_entry": "Přes který MeshCore companion v tomto HA se bude komunikovat."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Pokročilé (rádio)",
+            "data": {
+              "wait_for_ack": "Čekat na MeshCore ACK každé DM",
+              "max_chars": "Max. délka DM",
+              "ack_timeout": "Timeout ACK"
+            },
+            "data_description": {
+              "wait_for_ack": "Vypněte, pokud vaše verze MeshCore integrace neposílá událost meshcore_delivery_update (každá DM by jinak čekala na timeout).",
+              "max_chars": "Délka textu jedné DM v bajtech. Musí být stejná nebo menší na obou stranách.",
+              "ack_timeout": "Jak dlouho čekat na doručenku jedné DM."
+            }
+          }
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Integrace už je nastavena. Peery přidáte tlačítkem Přidat peera.",
+      "meshcore_missing": "Nejdřív nainstalujte a nastavte integraci MeshCore (meshcore-ha)."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "MeshCore HA Link",
+        "description": "Nastavení rádia. Peery a jejich oprávnění upravíte přímo u integrace.",
+        "data": {
+          "meshcore_entry": "MeshCore companion"
+        },
+        "data_description": {
+          "meshcore_entry": "Přes který MeshCore companion v tomto HA se bude komunikovat."
+        },
+        "sections": {
+          "advanced": {
+            "name": "Pokročilé (rádio)",
+            "data": {
+              "wait_for_ack": "Čekat na MeshCore ACK každé DM",
+              "max_chars": "Max. délka DM",
+              "ack_timeout": "Timeout ACK"
+            },
+            "data_description": {
+              "wait_for_ack": "Vypněte, pokud vaše verze MeshCore integrace neposílá událost meshcore_delivery_update (každá DM by jinak čekala na timeout).",
+              "max_chars": "Délka textu jedné DM v bajtech. Musí být stejná nebo menší na obou stranách.",
+              "ack_timeout": "Jak dlouho čekat na doručenku jedné DM."
+            }
+          }
+        }
+      }
+    }
+  },
+  "config_subentries": {
+    "peer": {
+      "entry_type": "Peer",
+      "initiate_flow": {
+        "user": "Přidat peera",
+        "reconfigure": "Upravit oprávnění"
+      },
+      "step": {
+        "user": {
+          "title": "Přidat peera",
+          "description": "Vyberte companion na druhé straně (nalezeno {count} kontaktů z MeshCore a uzlů, které vám psaly). Nenajdete-li ho, napište jeho veřejný klíč (min. 12 hex znaků).",
+          "data": {
+            "peer_key": "Companion",
+            "preset": "Výchozí oprávnění",
+            "pair": "Spárovat automaticky"
+          },
+          "data_description": {
+            "preset": "Jen předvyplní další krok, vše půjde upravit.",
+            "pair": "Vygeneruje sdílené tajemství a pošle druhému HA žádost o spárování. Tam ji schválí jedním klikem v Nastavení → Opravy."
+          }
+        },
+        "permissions": {
+          "title": "Oprávnění: {name}",
+          "description": "Co smí companion `{key}` dělat na tomto Home Assistantu. Bez entit k ovládání a bez služeb je přístup jen pro čtení.\n\nPárování: {pairing}",
+          "data": {
+            "name": "Název",
+            "read_all": "Číst všechny entity",
+            "read_entities": "Číst jen tyto entity",
+            "control_entities": "Ovládat tyto entity",
+            "extra_services": "Povolené služby",
+            "text_commands": "Textové příkazy (!status, !on …)"
+          },
+          "data_description": {
+            "name": "Pod tímto jménem ho můžete použít ve službách (peer).",
+            "read_entities": "Použije se, když je vypnuté „Číst všechny entity“. Ovládané entity jsou čitelné vždy.",
+            "control_entities": "Peer smí zapínat, vypínat a volat služby jen na těchto entitách, např. zásuvka routeru.",
+            "extra_services": "Služby povolené na libovolném cíli, např. homeassistant.restart. Lze psát i vzory, např. script.*",
+            "text_commands": "Nouzové ovládání z běžné MeshCore aplikace v telefonu. Používá stejná oprávnění."
+          },
+          "sections": {
+            "advanced": {
+              "name": "Pokročilé a zabezpečení",
+              "data": {
+                "control_all": "Plný přístup ke všem službám",
+                "allow_templates": "Povolit vykreslování šablon",
+                "shared_secret": "Sdílené tajemství"
+              },
+              "data_description": {
+                "control_all": "Peer může volat jakoukoli službu na jakékoli entitě. Jen pro plně důvěryhodné servery.",
+                "allow_templates": "Šablona může číst cokoli v HA bez ohledu na oprávnění ke čtení.",
+                "shared_secret": "Při párování se vyplní a předá automaticky, neměňte ho. Při ručním nastavení musí být stejné na obou stranách."
+              }
+            }
+          }
+        }
+      },
+      "error": {
+        "invalid_peer": "Neplatný veřejný klíč (očekávám alespoň 12 hex znaků)"
+      },
+      "abort": {
+        "already_configured": "Tento companion už je přidaný",
+        "reconfigure_successful": "Oprávnění uložena"
+      }
+    }
+  },
+  "issues": {
+    "pair_request": {
+      "title": "{name} chce spárovat MeshCore HA Link",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Žádost o spárování",
+            "description": "Home Assistant **{name}** (companion `{key}`, MeshCore jméno {node}) chce navázat MeshCore HA Link.\n\nPo schválení si obě strany vymění sdílené tajemství a zprávy budou podepsané. Neznáte-li ho, odmítněte.",
+            "menu_options": {
+              "approve": "Schválit",
+              "reject": "Odmítnout"
+            }
+          },
+          "approve": {
+            "title": "Schválit spárování s {name}",
+            "description": "Uzel se přidá jako peer s vybraným oprávněním. Upravit ho můžete později u integrace.",
+            "data": {
+              "name": "Název",
+              "preset": "Oprávnění pro {name}"
+            }
+          }
+        },
+        "abort": {
+          "request_expired": "Žádost už neplatí (HA se mezitím restartoval). Požádejte druhou stranu o nové spárování."
+        }
+      }
+    },
+    "pair_request_existing": {
+      "title": "{name} žádá o nové spárování",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Žádost o spárování",
+            "description": "Home Assistant **{name}** (companion `{key}`, MeshCore jméno {node}) chce navázat MeshCore HA Link.\n\nPo schválení si obě strany vymění sdílené tajemství a zprávy budou podepsané. Neznáte-li ho, odmítněte.",
+            "menu_options": {
+              "approve": "Schválit",
+              "reject": "Odmítnout"
+            }
+          },
+          "approve_existing": {
+            "title": "Schválit spárování s {name}",
+            "description": "Uloží nové sdílené tajemství. Oprávnění zůstanou beze změny."
+          }
+        },
+        "abort": {
+          "request_expired": "Žádost už neplatí (HA se mezitím restartoval). Požádejte druhou stranu o nové spárování."
+        }
+      }
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "read_only": "Jen čtení – vidí stavy, nic neovládá",
+        "emergency": "Nouzové ovládání – čtení, restart HA, vybrané entity (např. router)",
+        "full": "Plný přístup – důvěryhodný server",
+        "custom": "Vlastní – vše vypnuto, nastavím sám"
+      }
+    }
+  },
+  "services": {
+    "request": {
+      "name": "Dotaz",
+      "description": "Pošle komprimovaný dotaz na druhý HA a vrátí odpověď.",
+      "fields": {
+        "peer": {
+          "name": "Peer",
+          "description": "Veřejný klíč (12 hex znaků) nebo název peera"
+        },
+        "op": {
+          "name": "Operace",
+          "description": "ping, info, get_state, get_states, call_service, render_template, list_services, ops"
+        },
+        "args": {
+          "name": "Argumenty",
+          "description": "Argumenty operace"
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Celkový limit v sekundách"
+        }
+      }
+    },
+    "send": {
+      "name": "Odeslat data",
+      "description": "Pošle libovolná JSON data; na druhé straně vznikne událost meshcore_ha_link_message.",
+      "fields": {
+        "peer": {
+          "name": "Peer",
+          "description": "Veřejný klíč (12 hex znaků) nebo název peera"
+        },
+        "data": {
+          "name": "Data",
+          "description": "Libovolná JSON data"
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Limit v sekundách"
+        }
+      }
+    },
+    "status": {
+      "name": "Status",
+      "description": "Stav a statistiky linky"
+    },
+    "pair": {
+      "name": "Spárovat znovu",
+      "description": "Vygeneruje nové sdílené tajemství a pošle peerovi žádost o spárování.",
+      "fields": {
+        "peer": {
+          "name": "Peer",
+          "description": "Veřejný klíč (12 hex znaků) nebo název peera"
+        }
+      }
+    }
+  }
+}
