@@ -20,7 +20,7 @@
             },
             "data_description": {
               "wait_for_ack": "Disable if your MeshCore integration does not fire meshcore_delivery_update (every DM would wait for the timeout).",
-              "max_chars": "Text length of one DM. MeshCore allows at most 133 characters.",
+              "max_chars": "Text length of one DM. 140 is verified; the MeshCore spec says 133. Lower it if longer transfers fail.",
               "ack_timeout": "How long to wait for the delivery receipt of one DM."
             }
           }
@@ -53,7 +53,7 @@
             },
             "data_description": {
               "wait_for_ack": "Disable if your MeshCore integration does not fire meshcore_delivery_update (every DM would wait for the timeout).",
-              "max_chars": "Text length of one DM. MeshCore allows at most 133 characters.",
+              "max_chars": "Text length of one DM. 140 is verified; the MeshCore spec says 133. Lower it if longer transfers fail.",
               "ack_timeout": "How long to wait for the delivery receipt of one DM."
             }
           }

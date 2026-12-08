@@ -21,11 +21,11 @@ ANY_ENTRY = "any"
 ENTRY_DEFAULTS = {
     CONF_MESHCORE_ENTRY: ANY_ENTRY,
     CONF_WAIT_FOR_ACK: True,
-    CONF_MAX_CHARS: 130,
+    CONF_MAX_CHARS: 140,
     CONF_ACK_TIMEOUT: 30,
 }
-# MeshCore limits a text message to 133 characters
-MESHCORE_MAX_TEXT = 133
+# upper bound for one DM text (spec says 133 chars, 140 verified in practice)
+MESHCORE_MAX_TEXT = 160
 
 ADVANCED_KEYS = (CONF_WAIT_FOR_ACK, CONF_MAX_CHARS, CONF_ACK_TIMEOUT)
 

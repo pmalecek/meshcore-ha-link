@@ -20,7 +20,7 @@
             },
             "data_description": {
               "wait_for_ack": "Vypněte, pokud vaše verze MeshCore integrace neposílá událost meshcore_delivery_update (každá DM by jinak čekala na timeout).",
-              "max_chars": "Délka textu jedné DM. MeshCore povoluje nejvýš 133 znaků.",
+              "max_chars": "Délka textu jedné DM. Ověřeno 140; specifikace MeshCore uvádí 133. Při ztrátě delších přenosů snižte.",
               "ack_timeout": "Jak dlouho čekat na doručenku jedné DM."
             }
           }
@@ -53,7 +53,7 @@
             },
             "data_description": {
               "wait_for_ack": "Vypněte, pokud vaše verze MeshCore integrace neposílá událost meshcore_delivery_update (každá DM by jinak čekala na timeout).",
-              "max_chars": "Délka textu jedné DM. MeshCore povoluje nejvýš 133 znaků.",
+              "max_chars": "Délka textu jedné DM. Ověřeno 140; specifikace MeshCore uvádí 133. Při ztrátě delších přenosů snižte.",
               "ack_timeout": "Jak dlouho čekat na doručenku jedné DM."
             }
           }
