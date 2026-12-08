@@ -32,7 +32,7 @@ Vyberete MeshCore companion (pokud jich máte v HA víc). Ve sbalené sekci **Po
 | Volba | Výchozí | Popis |
 |---|---|---|
 | Čekat na MeshCore ACK | ano | Každá DM čeká na doručenku; nepotvrzené se hned opakují. Vypněte, pokud vaše meshcore-ha neposílá `meshcore_delivery_update` |
-| Max. délka DM | 140 | Délka textu jedné DM (bajty UTF-8) |
+| Max. délka DM | 130 | Délka textu jedné DM. MeshCore povoluje nejvýš 133 znaků |
 | Timeout ACK | 30 s | Jak dlouho čekat na doručenku jedné DM |
 
 Později je změníte přes **Konfigurovat**.
@@ -180,7 +180,7 @@ Textové příkazy nemají HMAC: chrání je jen seznam peerů (DM v MeshCore js
 
 1. Zpráva (JSON obálka `req`/`res`/`msg`) se zkomprimuje zlibem (pokud to pomůže) a volitelně podepíše HMAC.
 2. Výsledný blob se rozdělí na fragmenty. Každý fragment je jedna DM: `#~` + Base85 binárního rámce.
-3. Hlavička datového rámce má 6 B (verze/typ, ID přenosu, index/počet; první fragment navíc CRC32 celku). Při 140 znacích nese jedna DM ~100 B dat.
+3. Hlavička datového rámce má 6 B (verze/typ, ID přenosu, index/počet; první fragment navíc CRC32 celku). Při 130 znacích nese jedna DM ~95 B dat.
 4. Každá DM čeká na MeshCore doručenku. Nepotvrzené DM se hned zopakují (2×).
 5. Příjemce po posledním fragmentu (nebo po 20 s ticha) pošle **STATUS**: buď *complete*, nebo seznam chybějících fragmentů. Dovysílají se jen chybějící.
 6. Po složení se ověří CRC32 (a HMAC), dekomprimuje a doručí aplikaci. Odpověď jde stejnou cestou zpět.

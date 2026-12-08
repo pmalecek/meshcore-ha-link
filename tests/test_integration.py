@@ -35,7 +35,7 @@ LOCAL = "aaaaaaaaaaaa"   # this HA's companion
 REMOTE = "bbbbbbbbbbbb"  # remote companion
 FAST = dict(status_timeout=3.0, rx_idle=0.5, inter_frame_delay=0.0)
 
-ENTRY_OPTIONS = {"meshcore_entry": "any", "wait_for_ack": True, "max_chars": 140, "ack_timeout": 5}
+ENTRY_OPTIONS = {"meshcore_entry": "any", "wait_for_ack": True, "max_chars": 130, "ack_timeout": 5}
 PEER_DATA = {
     "peer_key": REMOTE,
     "name": "Chata",
@@ -90,7 +90,7 @@ async def _setup(hass: HomeAssistant, **peer_overrides):
 
     async def fake_send_message(call: ServiceCall) -> None:
         text = call.data["message"]
-        assert len(text.encode()) <= 140
+        assert len(text.encode()) <= 133
         hass.bus.async_fire(
             "meshcore_delivery_update",
             {"message": text, "pubkey_prefix": call.data["pubkey_prefix"], "message_type": "direct",
@@ -140,10 +140,10 @@ async def test_config_flow_and_add_peer(hass: HomeAssistant) -> None:
     assert result["type"] == "form"
     result = await hass.config_entries.flow.async_configure(
         result["flow_id"],
-        {"meshcore_entry": "any", "advanced": {"wait_for_ack": False, "max_chars": 150, "ack_timeout": 20}},
+        {"meshcore_entry": "any", "advanced": {"wait_for_ack": False, "max_chars": 130, "ack_timeout": 20}},
     )
     assert result["type"] == "create_entry"
-    assert result["options"] == {"meshcore_entry": "any", "wait_for_ack": False, "max_chars": 150, "ack_timeout": 20}
+    assert result["options"] == {"meshcore_entry": "any", "wait_for_ack": False, "max_chars": 130, "ack_timeout": 20}
     entry = hass.config_entries.async_entries(DOMAIN)[0]
     await hass.async_block_till_done()
 
@@ -231,7 +231,7 @@ async def test_config_flow_and_add_peer(hass: HomeAssistant) -> None:
     result = await hass.config_entries.options.async_init(entry.entry_id)
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
-        {"meshcore_entry": "any", "advanced": {"wait_for_ack": True, "max_chars": 140, "ack_timeout": 30}},
+        {"meshcore_entry": "any", "advanced": {"wait_for_ack": True, "max_chars": 130, "ack_timeout": 30}},
     )
     assert result["type"] == "create_entry"
     await hass.async_block_till_done()
@@ -251,7 +251,7 @@ async def test_migration_v1(hass: HomeAssistant) -> None:
             "shared_secret": "s",
             "text_commands": True,
             "wait_for_ack": False,
-            "max_chars": 140,
+            "max_chars": 130,
             "ack_timeout": 30,
         },
     )

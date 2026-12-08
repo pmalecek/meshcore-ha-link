@@ -57,6 +57,7 @@ from .const import (
     DOMAIN,
     ENTRY_DEFAULTS,
     MESHCORE_DOMAIN,
+    MESHCORE_MAX_TEXT,
     PAIR_PAIRED,
     PAIR_PENDING,
     PAIR_REJECTED,
@@ -114,7 +115,7 @@ def _entry_schema(hass: HomeAssistant, values: dict[str, Any]) -> vol.Schema:
                     {
                         vol.Required(CONF_WAIT_FOR_ACK, default=values[CONF_WAIT_FOR_ACK]): BooleanSelector(),
                         vol.Required(CONF_MAX_CHARS, default=values[CONF_MAX_CHARS]): NumberSelector(
-                            NumberSelectorConfig(min=40, max=200, step=1, mode=NumberSelectorMode.BOX)
+                            NumberSelectorConfig(min=40, max=MESHCORE_MAX_TEXT, step=1, mode=NumberSelectorMode.BOX)
                         ),
                         vol.Required(CONF_ACK_TIMEOUT, default=values[CONF_ACK_TIMEOUT]): NumberSelector(
                             NumberSelectorConfig(
@@ -136,7 +137,7 @@ def _flatten_entry(user_input: dict[str, Any]) -> dict[str, Any]:
     for key in ADVANCED_KEYS:
         if key in adv:
             out[key] = adv[key]
-    out[CONF_MAX_CHARS] = int(out[CONF_MAX_CHARS])
+    out[CONF_MAX_CHARS] = min(int(out[CONF_MAX_CHARS]), MESHCORE_MAX_TEXT)
     out[CONF_ACK_TIMEOUT] = int(out[CONF_ACK_TIMEOUT])
     out[CONF_WAIT_FOR_ACK] = bool(out[CONF_WAIT_FOR_ACK])
     return out

@@ -54,6 +54,7 @@ from .const import (
     LEGACY_ALLOWED_PEERS,
     LEGACY_ALLOWED_SERVICES,
     MESHCORE_DOMAIN,
+    MESHCORE_MAX_TEXT,
     PEER_DEFAULTS,
     SERVICE_REQUEST,
     SERVICE_PAIR,
@@ -82,7 +83,7 @@ class LinkRuntime:
         entry_id = opts[CONF_MESHCORE_ENTRY]
         self.meshcore_entry: str | None = None if entry_id in ("", ANY_ENTRY) else entry_id
         self.wait_for_ack = bool(opts[CONF_WAIT_FOR_ACK])
-        self.max_chars = int(opts[CONF_MAX_CHARS])
+        self.max_chars = min(int(opts[CONF_MAX_CHARS]), MESHCORE_MAX_TEXT)
         self.ack_timeout = float(opts[CONF_ACK_TIMEOUT])
 
         self.peers: dict[str, Peer] = {}
